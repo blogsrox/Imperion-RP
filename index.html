@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Apertura Imperion RP - FiveM</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #000000;
+        color: #ffffff;
+        font-family: "Montserrat", Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .fade-in {
+        animation: fadeIn 2s ease-in-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    #logo {
+        width: 180px;
+        margin-top: 60px;
+    }
+
+    h1 {
+        font-size: 50px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        margin-top: 20px;
+    }
+
+    h2 {
+        font-size: 22px;
+        opacity: 0.8;
+        margin-bottom: 40px;
+    }
+
+    #contador {
+        font-size: 48px;
+        font-weight: bold;
+        background: #fff;
+        color: #000;
+        padding: 20px 40px;
+        border-radius: 15px;
+        display: inline-block;
+        letter-spacing: 2px;
+        animation: fadeIn 2s ease-in-out 1s forwards;
+        opacity: 0;
+    }
+</style>
+
+</head>
+<body>
+
+<img id="logo" class="fade-in" src="logo.png">
+
+<h1 class="fade-in" style="animation-delay:0.5s;">APERTURA IMPERION RP</h1>
+<h2 class="fade-in" style="animation-delay:0.8s;">Mañana a las 20:30</h2>
+
+<div id="contador"></div>
+
+<script>
+// Fecha apertura
+const fechaApertura = new Date("2025-12-06T20:30:00").getTime();
+
+function actualizarContador() {
+    const ahora = new Date().getTime();
+    const diferencia = fechaApertura - ahora;
+
+    if (diferencia <= 0) {
+        document.getElementById("contador").innerHTML = "¡IMPERION RP YA ESTÁ ABIERTO!";
+        return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+}
+
+setInterval(actualizarContador, 1000);
+</script>
+
+</body>
+</html>
